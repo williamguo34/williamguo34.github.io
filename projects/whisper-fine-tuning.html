@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Whisper Fine-Tuning for Whispered Speech Recognition | Yuchu Guo</title>
+  <meta name="description" content="An evaluation of LoRA adaptation for Whisper Base and Whisper Large on whispered Singaporean speech.">
+  <meta name="theme-color" content="#f8f9fc">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project-page">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Yuchu Guo</a>
+      <a class="detail-back" href="../index.html#projects">Back to Selected Projects</a>
+    </div>
+  </header>
+  <main class="shell project-detail">
+    <div class="detail-intro">
+      <p class="eyebrow">Speech Recognition · LoRA</p>
+      <h1>Whisper Fine-Tuning for Whispered Speech Recognition</h1>
+      <p class="detail-description">How well does a pretrained speech recognizer handle whispered speech? Sihan Yao and I adapted Whisper to Singaporean whispered speech and compared two model sizes. I ran the Whisper Base experiments and analyzed the results.</p>
+      <p class="links"><a href="https://github.com/williamguo34/Speech_Recognition_Course_Project">GitHub</a></p>
+    </div>
+    <section class="detail-demo whisper-results" aria-labelledby="whisper-results-title">
+      <h2 id="whisper-results-title">LoRA reduced word errors for Whisper Base</h2>
+      <p>On the held-out test set, word error rate (WER) fell by <strong>20.61 percentage points</strong> for Whisper Base, from 49.73% to 29.12%. Whisper Large scored 27.59% with and without LoRA under the tested configuration.</p>
+      <figure class="whisper-chart">
+        <picture>
+          <source media="(max-width: 620px)" srcset="../assets/images/projects/whisper-wer-mobile.webp" width="756" height="558">
+          <img src="../assets/images/projects/whisper-wer.webp" width="1440" height="561" alt="Horizontal bar chart of test word error rate. Whisper Base: 49.73%. Base with LoRA: 29.12%. Whisper Large: 27.59%. Large with LoRA: 27.59%.">
+        </picture>
+        <figcaption>Lower is better. All four scores use the same 500 held-out wTIMIT utterances and the original project WER scorer.</figcaption>
+      </figure>
+    </section>
+    <section class="detail-demo whisper-results" aria-labelledby="experiment-setup">
+      <h2 id="experiment-setup">Experiment Setup</h2>
+      <p>We split the data by sentence ID to keep test sentences out of training. We used 400 training sentences, 25 validation sentences, and 25 test sentences from the Singapore subset, retaining only whispered recordings.</p>
+      <p>We froze the pretrained weights and trained low-rank attention adapters (LoRA). Base used rank 4 adapters in encoder and decoder attention. The saved Large run used rank 2 adapters in decoder attention. We used greedy decoding for all four runs.</p>
+    </section>
+    <section class="detail-demo whisper-results" aria-labelledby="test-example">
+      <h2 id="test-example">What the Transcriptions Show</h2>
+      <div class="whisper-examples">
+        <div>
+          <h3>Corrected by LoRA</h3>
+          <dl class="detail-transcript">
+            <div><dt>Reference</dt><dd>A lone star shone in the early evening sky.</dd></div>
+            <div><dt>Whisper Base</dt><dd><mark>Alone stars</mark> shone in the early evening sky.</dd></div>
+            <div><dt>Whisper Base + LoRA</dt><dd><strong>A lone star</strong> shone in the early evening sky.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Still Misrecognized</h3>
+          <dl class="detail-transcript">
+            <div><dt>Reference</dt><dd>She always jokes about too much garlic in his food.</dd></div>
+            <div><dt>Whisper Base</dt><dd>She always <mark>deals about to mash Kale his foot.</mark></dd></div>
+            <div><dt>Whisper Base + LoRA</dt><dd>She always <mark>chose</mark> about too much garlic in his food.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f37656113d0749aca6d07c6a3b089089"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
