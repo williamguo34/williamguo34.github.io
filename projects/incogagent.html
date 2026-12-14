@@ -6,50 +6,104 @@
   <meta name="robots" content="noindex">
   <title>IncogAgent | Yuchu Guo</title>
   <meta name="description" content="A local privacy layer for AI assistants.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#fafaf8">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .incog .ci-results { grid-template-columns: 1fr 1fr 1.4fr 1fr; }
+    #stage0:checked ~ .panel0, #stage1:checked ~ .panel1,
+    #stage2:checked ~ .panel2, #stage3:checked ~ .panel3 { display: grid; }
+    .incog figure { background: white; border: 1px solid var(--rule); border-radius: .6rem; padding: 1.4rem; min-height: 10rem; }
+    .incog figcaption { margin-bottom: .8rem; }
+    .incog code, .incog mark { color: var(--accent); background: var(--tint); padding: .1em .2em; overflow-wrap: anywhere; }
+    .incog mark { color: #075849; background: #d8f4eb; }
+    .incog .study-note { margin-top: 1rem; }
+    .incog .detail-demo { margin: 1.5rem auto 0; max-width: 54rem; padding-top: 1rem; border: 0; }
+    .incog .detail-demo h2 { font-size: 1.4rem; }
+  </style>
 </head>
-<body class="project-page">
+<body>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="../index.html">Yuchu Guo</a>
-      <a class="detail-back" href="../index.html#projects">Back to Selected Projects</a>
+      <a class="detail-back" href="../index.html#projects">← Selected Projects</a>
     </div>
   </header>
-  <main class="shell project-detail">
+  <main class="shell project-detail study incog">
     <div class="detail-intro">
-      <p class="eyebrow">AI Agents · Privacy</p>
+      <p class="eyebrow">AI Agents · Browser Privacy</p>
       <h1>IncogAgent</h1>
-      <p class="detail-description">IncogAgent detects sensitive information and replaces it locally before text is shared with an AI assistant. The replacements can be reversed when the assistant returns a response.</p>
+      <p class="ci-summary">I built a browser tool that replaces sensitive details before sending text to an AI assistant. When the reply comes back, IncogAgent restores those details locally so the answer still makes sense.</p>
       <p class="links">
-        <a href="https://github.com/IncogAgent-Dev/IncogAgent-Mail">Mail Extension on GitHub</a>
-        <a href="https://devpost.com/software/privagent-mail">Devpost</a>
+        <a href="https://github.com/IncogAgent-Dev/IncogAgent-Mail" target="_blank" rel="noopener">Mail Extension on GitHub</a>
+        <a href="https://devpost.com/software/privagent-mail" target="_blank" rel="noopener">Devpost</a>
       </p>
     </div>
-    <div class="detail-demos">
-      <section class="detail-demo" aria-labelledby="demo-1">
-        <h2 id="demo-1">Web Demo</h2>
-        <video controls playsinline preload="none" poster="../assets/images/projects/incogagent.webp" aria-labelledby="demo-1">
-          <source src="../assets/videos/incogagent.mp4" type="video/mp4">
-          <a href="../assets/videos/incogagent.mp4">Open video</a>
-        </video>
-      </section>
-      <section class="detail-demo" aria-labelledby="demo-2">
-        <h2 id="demo-2">Mail Demo</h2>
-        <video controls playsinline preload="none" poster="../assets/images/projects/incogagent-mail.webp" aria-labelledby="demo-2">
-          <source src="../assets/videos/incogagent-mail.mp4" type="video/mp4">
-          <a href="../assets/videos/incogagent-mail.mp4">Open video</a>
-        </video>
-      </section>
-    </div>
-    <section class="detail-demo" aria-labelledby="incogagent-website">
+    <section class="ci-highlight" aria-label="Mail extension architecture">
+      <h2>What does the model see when it summarizes an email?</h2>
+      <dl>
+        <div><dt>Entity detection</dt><dd>Local</dd></div>
+        <div><dt>Text sent to AI</dt><dd>Masked</dd></div>
+        <div><dt>Name restoration</dt><dd>Local</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>How it works</h2>
+      <fieldset class="ci-results">
+        <legend>Follow a fictional email through the Gmail extension</legend>
+        <input type="radio" name="stage" id="stage0" checked><label for="stage0">Detect</label>
+        <input type="radio" name="stage" id="stage1"><label for="stage1">Mask</label>
+        <input type="radio" name="stage" id="stage2"><label for="stage2">Summarize</label>
+        <input type="radio" name="stage" id="stage3"><label for="stage3">Restore</label>
+        <div class="ci-result panel0">
+          <div><h3>Find personal details</h3><p>The extension checks the message for names and contact details. In this example, it finds the same name in the request and the sign-off.</p></div>
+          <figure><figcaption class="eyebrow">Gmail · Original email</figcaption><p>Please send the revised slides to <mark>Maya Chen</mark> at <mark>maya@example.com</mark> by Friday. Thanks, <mark>Maya Chen</mark>.</p></figure>
+        </div>
+        <div class="ci-result panel1">
+          <div><h3>Keep references consistent</h3><p>Both mentions of Maya receive the same placeholder. The browser keeps a temporary lookup table to reverse the substitutions.</p></div>
+          <figure><figcaption class="eyebrow">Browser · Outgoing text</figcaption><p>Please send the revised slides to <code>{{PERSON_1}}</code> at <code>{{EMAIL_1}}</code> by Friday. Thanks, <code>{{PERSON_1}}</code>.</p></figure>
+        </div>
+        <div class="ci-result panel2">
+          <div><h3>Summarize the masked text</h3><p>The model receives the masked message. It returns a summary, actions and suggested labels while keeping the placeholders intact.</p></div>
+          <figure><figcaption class="eyebrow">AI · Example response</figcaption><p>Send the revised slides to <code>{{PERSON_1}}</code> at <code>{{EMAIL_1}}</code> by Friday.<br><strong>Suggested label</strong> · Action required</p></figure>
+        </div>
+        <div class="ci-result panel3">
+          <div><h3>Bring the details back</h3><p>The extension looks up the original values and displays the summary inside Gmail. The user decides whether to apply the suggested label.</p></div>
+          <figure><figcaption class="eyebrow">Gmail · Restored summary</figcaption><p>Send the revised slides to <mark>Maya Chen</mark> at <mark>maya@example.com</mark> by Friday.<br><strong>Suggested label</strong> · Action required</p></figure>
+        </div>
+      </fieldset>
+      <p class="study-note">Illustration of PrivAgent Mail, our Gmail extension on Devpost. This example uses fictional data and makes no AI requests.</p>
+      <details>
+        <summary>How the extension handles a thread</summary>
+        <p>Regular expressions pick up patterns such as phone numbers. Compromise.js helps identify names using context from greetings, headers and signatures. A background service worker holds the temporary mapping in memory.</p>
+        <p>The extension requests structured JSON from OpenAI so Gmail can display the summary and suggested actions separately. Any details the detector misses can still reach the model.</p>
+      </details>
+    </section>
+    <section class="detail-demo" aria-labelledby="demo-1">
+      <h2 id="demo-1">Web Demo</h2>
+      <video controls playsinline preload="none" poster="../assets/images/projects/incogagent.webp" aria-labelledby="demo-1">
+        <source src="../assets/videos/incogagent.mp4" type="video/mp4">
+        <a href="../assets/videos/incogagent.mp4">Open video</a>
+      </video>
+    </section>
+    <section class="detail-demo" aria-labelledby="demo-2">
+      <h2 id="demo-2">Mail Demo</h2>
+      <video controls playsinline preload="none" poster="../assets/images/projects/incogagent-mail.webp" aria-labelledby="demo-2">
+        <source src="../assets/videos/incogagent-mail.mp4" type="video/mp4">
+        <a href="../assets/videos/incogagent-mail.mp4">Open video</a>
+      </video>
+    </section>
+    <details>
+      <summary>Explore the IncogAgent website</summary>
+      <div class="detail-demo">
       <div class="detail-media-header">
         <h2 id="incogagent-website">IncogAgent Website</h2>
         <a href="https://incogagent-dev.github.io/" target="_blank" rel="noopener">Open in a New Tab</a>
       </div>
       <iframe class="detail-website" src="https://incogagent-dev.github.io/" title="IncogAgent official website" loading="lazy" referrerpolicy="no-referrer"></iframe>
-    </section>
+      </div>
+    </details>
+    <a class="next-project" href="llm-scheduler.html"><span class="eyebrow">Next project</span>LLM Scheduler →</a>
   </main>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f37656113d0749aca6d07c6a3b089089"}'></script>

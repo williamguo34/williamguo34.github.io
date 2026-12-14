@@ -10,10 +10,16 @@
   <meta property="og:title" content="Yuchu Guo | Speech &amp; Multimodal AI">
   <meta property="og:description" content="Speech and multimodal AI, efficient deep learning, and real-time AI systems.">
   <meta property="og:url" content="https://williamguo34.github.io/">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#fafaf8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/p300.css">
+  <link rel="stylesheet" href="css/speech.css">
+  <script src="js/p300.js" defer></script>
+  <script src="js/figures.js" defer></script>
+  <script src="js/speech.js?v=2" defer></script>
+  <script src="js/main.js?v=5" defer></script>
+  <script src="js/signals.js" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" width="0" height="0" aria-hidden="true" focusable="false">
@@ -42,72 +48,111 @@
         <div class="hero-copy">
           <p class="eyebrow">Duke Kunshan University &amp; Duke University</p>
           <h1 id="home-title">Yuchu Guo</h1>
-          <p class="tagline">Bringing AI Models into Real-World Systems.</p>
+          <p class="tagline">Speech, Intelligence &amp; Real-Time Systems</p>
           <div class="bio">
-            <p>I’m a dual-degree undergraduate at Duke Kunshan University and Duke University, studying Applied Mathematics &amp; Computational Science on the Computer Science track.</p>
-            <p>I’m interested in <strong>speech and multimodal AI</strong>, <strong>efficient deep learning</strong>, and <strong>real-time AI systems</strong>. My work includes speech processing for cochlear implants and neural signal modeling.</p>
+            <p>I’m an undergraduate studying Applied Mathematics and Computational Science.</p>
+            <p>My research spans <strong>speech privacy</strong>, <strong>cochlear implants</strong>, and <strong>brain–computer interfaces</strong>, with broader interests in machine learning and intelligent systems.</p>
           </div>
           <div class="links hero-links">
-            <a class="icon-link" href="https://github.com/williamguo34"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg><span>GitHub</span></a>
-            <a class="icon-link" href="https://www.linkedin.com/in/yuchu-guo-397a04343/"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a>
+            <a class="icon-link" href="https://github.com/williamguo34" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg><span>GitHub</span></a>
+            <a class="icon-link" href="https://www.linkedin.com/in/yuchu-guo-397a04343/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a>
             <a class="icon-link" href="mailto:yuchu.guo@duke.edu"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg><span>yuchu.guo@duke.edu</span></a>
           </div>
         </div>
-        <div class="hero-photo">
-          <img src="assets/images/profile/interspeech-2026.webp" width="800" height="1200" alt="Yuchu Guo speaking at the Interspeech 2026 lectern in Sydney.">
-        </div>
+        <figure class="hero-photo">
+          <div class="portrait">
+            <img src="assets/images/profile/interspeech-2026.webp" width="800" height="1200" alt="Yuchu Guo speaking at the Interspeech 2026 lectern in Sydney.">
+          </div>
+          <figcaption>Interspeech 2026 · Sydney, Australia</figcaption>
+        </figure>
       </div>
+      <canvas class="wave" aria-hidden="true"></canvas>
     </section>
 
     <section class="band research" id="research" aria-labelledby="research-title">
       <div class="shell">
         <h2 class="section-title" id="research-title">Research</h2>
-        <div class="research-stack">
-          <article class="research-card">
-            <div class="research-copy">
-              <p class="eyebrow">Speech Processing · Assistive Technology</p>
-              <h3>Real-Time Speech Processing for Cochlear Implants</h3>
-              <p class="status">Interspeech 2026 · First Author · Oral Presentation</p>
-              <div class="research-description">
-                <p>Cochlear implants need phoneme recognition that runs in real time using only audio received so far.</p>
-                <p>I designed causal convolutional front-ends and compared them across sequence models in noisy and reverberant speech. Shallow dilated 1D designs improved recognition within a 10 ms inference budget.</p>
-              </div>
-              <dl class="research-fact"><dt>Estimated inference latency for a GRU model on STM32F746G</dt><dd>2.45 ms</dd></dl>
-              <div class="links">
-                <a href="https://doi.org/10.21437/Interspeech.2026-2689">Paper</a>
-              </div>
+        <article class="research-card speech">
+          <div class="research-copy">
+            <p class="eyebrow">Speech Privacy</p>
+            <h3>Real-Time Speech Anonymization</h3>
+            <p class="status">Ongoing Research · Signature Work</p>
+            <p class="research-description">I’m developing a real-time system that masks <strong>speaker&nbsp;identity</strong> and generalizes <strong>sensitive&nbsp;details</strong> while preserving factual accuracy.</p>
+          </div>
+          <div class="listen">
+            <div class="choices" role="group" aria-label="Choose a speech example">
+              <button>Location</button><button>Quantity</button><button>Organization</button>
             </div>
+            <template>
+              <div class="sample">
+                <p class="eyebrow"></p>
+                <div class="transport">
+                  <button class="toggle"></button>
+                  <div class="sound"><div class="bars"></div><input type="range" min="0" step=".01" value="0"></div>
+                  <output></output>
+                </div>
+                <p class="words"></p>
+              </div>
+            </template>
+            <button class="compare">Play comparison</button>
+          </div>
+        </article>
+        <article class="research-card">
+          <div class="research-copy">
+            <p class="eyebrow">Speech Processing</p>
+            <h3><a href="research/cochlear-implants.html">Real-Time Speech Processing for Cochlear Implants</a></h3>
+            <p class="status">Interspeech 2026 · First&nbsp;Author · Oral&nbsp;Presentation</p>
+            <p class="research-description">I designed <strong>causal convolutional front-ends</strong> for real-time phoneme recognition in cochlear implants. Shallow dilated convolutions improved frame accuracy within a <strong>10&nbsp;ms inference budget</strong>.</p>
+            <dl class="research-fact"><dt>Estimated latency on STM32F746G<br>GRU + 2-layer Conv1D-F</dt><dd>2.45 ms</dd></dl>
+            <div class="links">
+              <a href="https://doi.org/10.21437/Interspeech.2026-2689" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+          <div class="research-figures">
             <figure class="research-figure">
-              <div class="figure-art"><img width="1503" height="639" src="assets/images/research/cochlear-architecture.webp" alt="Published architecture diagram showing a causal convolutional front-end feeding a sequence model for phoneme classification." loading="lazy"></div>
-              <figcaption>Model architecture from the Interspeech paper</figcaption>
+              <button type="button" class="figure-art" aria-haspopup="dialog"><img width="1503" height="639" src="assets/images/research/cochlear-architecture.webp" alt="Published architecture diagram showing a causal convolutional front-end feeding a sequence model for phoneme classification." loading="lazy"></button>
+              <button type="button" class="figure-art" aria-haspopup="dialog">
+                <img width="1000" height="340" src="assets/images/research/ci-signal-path.svg" alt="The acoustic signal and phoneme classifier output guide mask estimation. The mask is applied before electrical stimulation.">
+              </button>
+              <figcaption>Model architecture and phoneme-guided masking</figcaption>
             </figure>
-          </article>
+          </div>
+        </article>
 
-          <article class="research-card">
-            <div class="research-copy">
-              <p class="eyebrow">Neural Signals · Brain–Computer Interfaces</p>
-              <h3>P300 Brain–Computer Interface Benchmark</h3>
-              <p class="status">NeurIPS 2026 BrainBodyFM Workshop · Spotlight</p>
-              <div class="research-description">
-                <p>Can P300 spellers generalize across users with and without ALS?</p>
-                <p>I built the bigP3BCI benchmark pipeline and led evaluation of six model families, testing cross-population transfer and user-specific fine-tuning. Larger pretrained models did not consistently outperform compact alternatives.</p>
-              </div>
-              <dl class="research-fact"><dt>Participants in the bigP3BCI dataset</dt><dd>327</dd></dl>
-              <div class="links">
-                <a href="https://nips.cc/virtual/2026/159780">NeurIPS Workshop</a>
-              </div>
+        <article class="research-card">
+          <div class="research-copy">
+            <p class="eyebrow">Neural Signals</p>
+            <h3><a href="research/p300.html">P300 Brain–Computer Interface Benchmark</a></h3>
+            <p class="status">NeurIPS 2026 BrainBodyFM Workshop&nbsp;·&nbsp;Spotlight</p>
+            <p class="research-description">I led the <strong>P300 classifier evaluation</strong> for bigP3BCI, investigating cross-user generalization, personalization, and computational efficiency across participants with and without ALS.</p>
+            <dl class="research-fact bci-facts">
+              <div><dt>Model families</dt><dd>6</dd></div>
+              <div><dt>Dataset participants</dt><dd>327</dd></div>
+            </dl>
+            <div class="links">
+              <a href="https://openreview.net/pdf?id=k1A8bYIqR2" target="_blank" rel="noopener">Workshop paper</a>
             </div>
-            <div class="research-figures">
-              <figure class="research-figure">
-                <div class="figure-art"><img width="1698" height="608" src="assets/images/research/p300-bci-flowchart.webp" alt="P300 BCI flowchart showing stimulus presentation, EEG classification, character decoding and selection, and optional error-related potential classification." loading="lazy"></div>
-              </figure>
-              <figure class="research-figure">
-                <div class="figure-art"><img width="1225" height="281" src="assets/images/research/p300-eeg.webp" alt="Published P300 speller data showing single-trial and averaged EEG at electrode Cz following visual stimuli and feedback." loading="lazy"></div>
-                <figcaption>Example EEG signals from the P300 dataset study</figcaption>
-              </figure>
-            </div>
-          </article>
-        </div>
+          </div>
+          <div class="research-figures">
+            <figure class="research-figure">
+              <div class="speller">
+                <div class="matrix" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890</div>
+                <div class="readout">
+                  <span>Target <b>P</b></span>
+                  <span id="step">Row 3</span>
+                  <span>Score <b id="score">–</b></span>
+                  <span>Decoded <b id="decoded">–</b></span>
+                  <button type="button" id="play" hidden>Play</button>
+                </div>
+              </div>
+              <figcaption>P300 speller · Simulated row and column scores</figcaption>
+            </figure>
+            <figure class="research-figure">
+              <button type="button" class="figure-art" aria-haspopup="dialog"><img width="1225" height="281" src="assets/images/research/p300-eeg.webp" alt="Published P300 speller data showing single-trial and averaged EEG at electrode Cz following visual stimuli and feedback." loading="lazy"></button>
+              <figcaption>Recorded EEG · Stimuli and feedback at Cz</figcaption>
+            </figure>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -116,52 +161,56 @@
         <h2 class="section-title" id="publications-title">Publications</h2>
         <ol class="publications">
           <li>
-            <span class="pub-year">2026</span>
-            <div>
-              <h3>Lightweight Convolutional Front-ends for Real-time Framewise Phoneme Recognition in Cochlear Implants</h3>
-              <p><strong>Guo, Y.</strong>, Collins, L. M., &amp; Mainsah, B. O.</p>
-              <p class="venue">Proceedings of Interspeech 2026, 832–837.</p>
-              <div class="links"><span class="status">First Author · Oral Presentation</span><a href="https://doi.org/10.21437/Interspeech.2026-2689">Paper</a></div>
-            </div>
+            <a href="https://doi.org/10.21437/Interspeech.2026-2689" target="_blank" rel="noopener">
+              <span class="pub-year">2026</span>
+              <div>
+                <h3>Lightweight Convolutional Front-ends for Real-time Framewise Phoneme Recognition in Cochlear Implants</h3>
+                <p><strong>Guo, Y.</strong>, Collins, L. M., &amp; Mainsah, B. O.</p>
+                <p class="venue">Proceedings of Interspeech 2026, 832–837.</p>
+                <div class="links"><span class="status">First Author · Oral Presentation</span></div>
+              </div>
+            </a>
           </li>
           <li>
-            <span class="pub-year">2026</span>
-            <div>
-              <h3>bigP3BCI v1.0.0: An Open, Diverse and Multi-Purpose P300 Brain-Computer Interface Dataset</h3>
-              <p>Mainsah, B., Alghamdi, R., Chen, X. J., <strong>Guo, Y.</strong>, Gupta, A., Fleeting, C., Balmat, T., Qi, E. J., Luqiu, W. Y., Wu, W., Sellers, E. W., &amp; Collins, L. M.</p>
-              <p class="venue">NeurIPS 2026 Workshop on Foundation Models for the Brain and Body (BrainBodyFM).</p>
-              <div class="links"><span class="status">Workshop Spotlight</span><a href="https://nips.cc/virtual/2026/159780">NeurIPS Workshop</a></div>
-            </div>
+            <a href="https://openreview.net/pdf?id=k1A8bYIqR2" target="_blank" rel="noopener">
+              <span class="pub-year">2026</span>
+              <div>
+                <h3>bigP3BCI v1.0.0: An Open, Diverse and Multi-Purpose P300 Brain-Computer Interface Dataset</h3>
+                <p>Mainsah, B., Alghamdi, R., Chen, X. J., <strong>Guo, Y.</strong>, Gupta, A., Fleeting, C., Balmat, T., Qi, E. J., Luqiu, W. Y., Wu, W., Sellers, E. W., &amp; Collins, L. M.</p>
+                <p class="venue">NeurIPS 2026 Workshop on Foundation Models for the Brain and Body (BrainBodyFM).</p>
+                <div class="links"><span class="status">Workshop Spotlight</span></div>
+              </div>
+            </a>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="band projects" id="projects" aria-labelledby="projects-title">
+    <section class="band" id="projects" aria-labelledby="projects-title">
       <div class="shell">
         <h2 class="section-title secondary-title" id="projects-title">Selected Projects</h2>
         <div class="project-cards">
           <a class="project-card" href="projects/incogagent.html">
-            <img class="project-preview" src="assets/images/projects/incogagent.webp" width="1000" height="557" loading="lazy" alt="">
+            <div class="preview" data-video="assets/videos/previews/incogagent.mp4?v=2"><img src="assets/images/projects/incogagent.webp" width="1000" height="557" alt=""></div>
             <div class="project-card-copy">
               <h3>IncogAgent</h3>
               <p>A local privacy layer for AI assistants.</p>
             </div>
           </a>
           <a class="project-card" href="projects/llm-scheduler.html">
-            <img class="project-preview" src="assets/images/projects/llm-scheduler.webp" width="840" height="506" loading="lazy" alt="">
+            <div class="preview" data-video="assets/videos/previews/llm-scheduler.mp4?v=3"><img src="assets/images/projects/llm-scheduler.webp" width="840" height="506" alt=""></div>
             <div class="project-card-copy">
-              <h3>LLM-Based Intelligent Scheduling System</h3>
+              <h3>LLM Scheduler</h3>
               <p>Optimization for flexible job-shop scheduling.</p>
             </div>
           </a>
           <a class="project-card" href="projects/whisper-fine-tuning.html">
-            <div class="project-preview project-result">
+            <div class="project-result">
               <p>Test word error rate</p>
               <dl><div><dt>Whisper Base</dt><dd>49.73%</dd></div><div><dt>With LoRA</dt><dd>29.12%</dd></div></dl>
             </div>
             <div class="project-card-copy">
-              <h3>Whisper Fine-Tuning for Whispered Speech Recognition</h3>
+              <h3>Whisper Fine-Tuning</h3>
               <p>Adapting Whisper Base to whispered speech.</p>
             </div>
           </a>
@@ -171,21 +220,27 @@
           <h2 class="section-title secondary-title" id="other-interests-title">Other Interests</h2>
           <div class="project-cards">
             <a class="project-card" href="projects/interactive-music-accompaniment.html">
-              <img class="project-preview project-preview-upper" src="assets/images/projects/music-accompaniment.webp" width="1000" height="562" loading="lazy" alt="">
+              <div class="preview" data-video="assets/videos/previews/music-accompaniment.mp4">
+                <img class="project-preview-upper" src="assets/images/projects/music-accompaniment.webp" width="1000" height="562" loading="lazy" alt="">
+              </div>
               <div class="project-card-copy">
                 <h3>Real-Time Music Generation</h3>
                 <p><strong>Interactive Music Accompaniment</strong> · Live chord accompaniment for improvisation.</p>
               </div>
             </a>
             <a class="project-card" href="projects/spatial-audio-lightsaber.html">
-              <img class="project-preview" src="assets/images/projects/spatial-audio-lightsaber.webp" width="840" height="480" loading="lazy" alt="">
+              <div class="preview" data-video="assets/videos/previews/spatial-audio-lightsaber.mp4">
+                <img src="assets/images/projects/spatial-audio-lightsaber.webp" width="840" height="480" loading="lazy" alt="">
+              </div>
               <div class="project-card-copy">
                 <h3>Spatial Audio</h3>
                 <p><strong>Spatial Audio Lightsaber</strong> · An interaction built around directional sound.</p>
               </div>
             </a>
             <a class="project-card" href="projects/intellicar.html">
-              <img class="project-preview project-preview-upper" src="assets/images/projects/voice-controlled-car.webp" width="1000" height="650" loading="lazy" alt="">
+              <div class="preview" data-video="assets/videos/previews/voice-controlled-car.mp4">
+                <img class="project-preview-upper" src="assets/images/projects/voice-controlled-car.webp" width="1000" height="650" loading="lazy" alt="">
+              </div>
               <div class="project-card-copy">
                 <h3>Speech Interfaces for Robotics</h3>
                 <p><strong>IntelliCar</strong> · A mobile robot prototype controlled by spoken commands.</p>
@@ -196,20 +251,19 @@
       </div>
     </section>
 
-    <section class="band" id="experience" aria-labelledby="experience-title">
+    <section class="band" id="experience" aria-label="Education and experience">
       <div class="shell">
-        <h2 class="section-title" id="experience-title">Experience &amp; Education</h2>
         <div class="background-grid">
           <article aria-labelledby="university-name">
-            <p class="eyebrow">Education</p>
-            <p class="background-period muted">2023–2027 · EXPECTED JUNE 2027</p>
+            <h2 class="section-title">Education</h2>
+            <p class="background-period muted">2023–2027 · EXPECTED MAY 2027</p>
             <h3 id="university-name">Duke Kunshan University<br>&amp; Duke University</h3>
             <p>Dual-degree undergraduate program</p>
             <p>Applied Mathematics and Computational Science<br>Computer Science track</p>
             <p class="muted">Dean’s List / Dean’s List with Distinction, Fall 2023–Spring 2026.</p>
           </article>
           <article aria-labelledby="company-name">
-            <p class="eyebrow">Experience</p>
+            <h2 class="section-title">Experience</h2>
             <p class="background-period muted">JUNE–AUGUST 2026</p>
             <h3 id="company-name">OOCL</h3>
             <p>Full-Stack Software Engineering Intern</p>
@@ -221,18 +275,28 @@
 
     <section class="band contact" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-inner">
-        <div><h2 class="section-title" id="contact-title">Contact</h2><p>Yuchu Guo</p></div>
+        <div><h2 class="section-title" id="contact-title">Contact</h2><p>Let’s get in touch.</p></div>
         <div>
           <ul class="links contact-links" aria-label="Contact links">
             <li><a class="icon-link" href="mailto:yuchu.guo@duke.edu"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg><span>yuchu.guo@duke.edu</span></a></li>
             <li><a class="icon-link" href="mailto:yuchu.guo@dukekunshan.edu.cn"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg><span>yuchu.guo@dukekunshan.edu.cn</span></a></li>
-            <li><a class="icon-link" href="https://github.com/williamguo34"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg><span>GitHub</span></a></li>
-            <li><a class="icon-link" href="https://www.linkedin.com/in/yuchu-guo-397a04343/"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a></li>
+            <li><a class="icon-link" href="https://github.com/williamguo34" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg><span>GitHub</span></a></li>
+            <li><a class="icon-link" href="https://www.linkedin.com/in/yuchu-guo-397a04343/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a></li>
           </ul>
         </div>
       </div>
+      <canvas class="wave" aria-hidden="true"></canvas>
     </section>
   </main>
+  <dialog aria-label="Research figures">
+    <div class="viewer-tools">
+      <button type="button" id="prev" aria-label="Previous figure">←</button>
+      <button type="button" id="next" aria-label="Next figure">→</button>
+      <button type="button" id="close" aria-label="Close" autofocus>×</button>
+    </div>
+    <div class="diagram-scroll"><img alt=""></div>
+    <p aria-live="polite"></p>
+  </dialog>
 
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f37656113d0749aca6d07c6a3b089089"}'></script>

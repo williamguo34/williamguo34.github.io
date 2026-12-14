@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lightweight Convolutional Front-ends for Real-time Framewise Phoneme Recognition in Cochlear Implants | Yuchu Guo</title>
+  <meta name="description" content="How much can a phoneme recognizer learn from the audio it has already heard? I tested whether a small convolutional front-end could improve accuracy within a 10 ms inference budget.">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/figures.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Yuchu Guo</a>
+      <a class="detail-back" href="../index.html#research">← Research</a>
+    </div>
+  </header>
+  <main class="shell project-detail study">
+    <article>
+      <header class="detail-intro ci-intro">
+        <div>
+          <p class="eyebrow">Interspeech 2026 · First author · Oral presentation</p>
+          <h1>Lightweight Convolutional Front-ends for Real-time Framewise Phoneme Recognition in Cochlear Implants</h1>
+          <p class="study-authors"><strong>Yuchu Guo</strong>, Leslie M. Collins, and Boyla O. Mainsah</p>
+          <p class="ci-summary">I designed causal convolutional front-ends to recognize speech sounds without waiting for future audio. I tested which designs could improve accuracy within a 10 ms inference budget.</p>
+          <p class="links"><a href="https://doi.org/10.21437/Interspeech.2026-2689" target="_blank" rel="noopener">Paper</a><span class="study-note">Interspeech 2026 · pp. 832–837</span></p>
+        </div>
+        <div class="portrait"><img src="../assets/images/profile/interspeech-2026.webp" width="800" height="1200" alt="Yuchu Guo presenting the paper at Interspeech 2026 in Sydney."></div>
+      </header>
+
+      <section class="ci-highlight" aria-label="Accuracy and latency trade-off">
+        <h2>Shallow convolutions offer a practical accuracy–latency trade‑off.</h2>
+        <dl>
+          <div><dt>Recommended depth</dt><dd>2–4 layers</dd></div>
+          <div><dt>GRU accuracy gain</dt><dd>+5.47 pp</dd></div>
+          <div><dt>GRU inference latency</dt><dd>2.45 ms</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <div class="ci-pair">
+          <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog">
+              <img width="1000" height="340" src="../assets/images/research/ci-signal-path.svg" alt="The acoustic signal and phoneme classifier output guide mask estimation. The mask is applied before electrical stimulation.">
+            </button>
+            <figcaption><strong>Signal path.</strong> The classifier I studied is shown in green. Its predictions help estimate a mask for enhancing speech in noise. The mask is illustrative.</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog"><img width="1503" height="639" src="../assets/images/research/cochlear-architecture.webp" alt="Published architecture diagram showing a causal convolutional front-end feeding a sequence model for phoneme classification." loading="lazy"></button>
+            <figcaption><strong>Model architecture.</strong> I compared convolutions across frequency, time or both before a GRU, LSTM or Mamba sequence model.</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>Experimental setup &amp; causal convolution</summary>
+          <div class="ci-pair">
+            <div>
+              <p><strong>Features.</strong> A simulated 22-channel ACE processor used 8 ms frames with a 2 ms shift. A 128-point Fourier transform produced 65 log-power features per frame.</p>
+              <p><strong>Data.</strong> We trained on about 28 hours of LibriSpeech with Brno room responses and tested on Hearing in Noise Test sentences with Aachen room responses.</p>
+              <p><strong>Hardware.</strong> I exported PyTorch models to ONNX and used STM32Cube.AI to evaluate inference on an STM32F746G-DISCO at 216 MHz with 1 MB of flash and 340 KB of RAM.</p>
+            </div>
+            <div>
+            <figure class="frame-demo">
+              <div class="frame-track">
+                <strong>Centered</strong>
+                <span>t − 2</span><span class="used">t − 1</span><span class="used now">t</span><span class="future">t + 1</span>
+              </div>
+              <div class="frame-track">
+                <strong>Causal</strong>
+                <span class="used">t − 2</span><span class="used">t − 1</span><span class="used now">t</span><span>t + 1</span>
+              </div>
+              <figcaption>Colored cells show the frames used to predict frame <em>t</em>. Only the centered filter needs a future frame, shown in orange.</figcaption>
+            </figure>
+              <p>With kernel width <em>k</em> and dilation doubling at each layer, the receptive field spans <var>R</var><sub>L</sub> = 1 + (<var>k</var> − 1)(2<sup>L</sup> − 1) bins. Five layers of width three cover 63 of 65 bins.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2 id="results">Results</h2>
+        <fieldset class="ci-results">
+          <legend>Choose an experiment</legend>
+          <input type="radio" name="experiment" id="front-end" checked>
+          <label for="front-end">Accuracy</label>
+          <input type="radio" name="experiment" id="latency">
+          <label for="latency">Latency</label>
+          <input type="radio" name="experiment" id="mechanisms">
+          <label for="mechanisms">Convolutions</label>
+          <input type="radio" name="experiment" id="attention">
+          <label for="attention">Attention</label>
+
+          <div class="ci-result accuracy">
+            <div>
+              <h3>How much context helps?</h3>
+              <p>I varied the depth of frequency, temporal and time–frequency convolutions. Frequency-only accuracy peaked at four layers for LSTM (36.85%) and two for GRU (36.98%).</p>
+              <p>Mamba gained most from joint time–frequency processing. Four 2D layers raised frame accuracy from 24.32% to 39.31%.</p>
+            </div>
+            <button type="button" class="figure-art" aria-haspopup="dialog">
+              <img width="3660" height="2735" src="../assets/images/research/ci-depth-accuracy.png" loading="lazy" alt="Mean frame accuracy versus parameter count for GRU and LSTM. The insets compare one, two, four, six and eight convolutional layers.">
+            </button>
+          </div>
+          <div class="ci-result latency">
+            <div>
+              <h3>Depth mattered most for 2D convolutions</h3>
+              <p>All tested 1D front-ends stayed below 10 ms on the STM32F746G. Eight 2D layers took 14.72 ms with LSTM and 13.55 ms with GRU.</p>
+              <p>STM32Cube.AI could benchmark the recurrent models with standard or dilated convolutions. It did not support the Mamba, attention or deformable variants.</p>
+            </div>
+            <div class="ci-pair">
+              <button type="button" class="figure-art" aria-haspopup="dialog">
+                <img width="1507" height="968" src="../assets/images/research/ci-gru-latency.png" loading="lazy" alt="GRU inference latency versus convolutional depth. Eight 2D layers took 13.55 ms.">
+              </button>
+              <button type="button" class="figure-art" aria-haspopup="dialog">
+                <img width="1507" height="968" src="../assets/images/research/ci-lstm-latency.png" loading="lazy" alt="LSTM inference latency versus convolutional depth. Eight 2D layers took 14.72 ms.">
+              </button>
+            </div>
+          </div>
+          <div class="ci-result mechanisms">
+            <div>
+              <h3>Learned offsets had mixed results</h3>
+              <p>I compared learned sampling offsets with fixed dilation at the same depth. For both LSTM and GRU, learned offsets helped frequency-only convolution but hurt 2D convolution.</p>
+            </div>
+            <table>
+              <caption>Two-layer front-ends · Mean frame accuracy · Paper, Table 2</caption>
+              <thead><tr><th scope="col">Back-end</th><th scope="col">Front-end</th><th scope="col">Dilated</th><th scope="col">Deformable</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GRU</th><td>Conv1D-F</td><td>37.0%</td><td>37.5%</td></tr>
+                <tr><th scope="row">GRU</th><td>Conv2D</td><td>37.6%</td><td>35.5%</td></tr>
+                <tr><th scope="row">LSTM</th><td>Conv1D-F</td><td>34.3%</td><td>37.1%</td></tr>
+                <tr><th scope="row">LSTM</th><td>Conv2D</td><td>35.9%</td><td>34.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ci-result attention">
+            <div>
+              <h3>Local patterns still helped with attention</h3>
+              <p>I repeated the comparison with causal attention. For LSTM, GRU and Mamba, adding a convolutional front-end still improved the best frame accuracy.</p>
+              <p>Within each cluster, compare the open circle (no convolution) with the filled markers for frequency, time and 2D convolution.</p>
+            </div>
+            <button type="button" class="figure-art" aria-haspopup="dialog">
+              <img width="3499" height="1959" src="../assets/images/research/ci-attention.png" loading="lazy" alt="Accuracy versus model size for Mamba, GRU and LSTM with and without attention. Open circles show baselines without convolution.">
+            </button>
+          </div>
+        </fieldset>
+        <details>
+          <summary>Compare front-ends across LSTM, GRU and Mamba</summary>
+          <table>
+            <caption>Mean frame accuracy without attention · Best tested depth in parentheses</caption>
+            <thead><tr><th scope="col">Front-end</th><th scope="col">LSTM</th><th scope="col">GRU</th><th scope="col">Mamba</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">None</th><td>31.51%</td><td>31.51%</td><td>24.32%</td></tr>
+              <tr><th scope="row">Conv1D-F</th><td>36.85% (4)</td><td>36.98% (2)</td><td>31.80% (4)</td></tr>
+              <tr><th scope="row">Conv1D-T</th><td>36.40% (2)</td><td>35.71% (4)</td><td>35.39% (1)</td></tr>
+              <tr><th scope="row">Conv2D</th><td>36.89% (8)</td><td>38.94% (8)</td><td>39.31% (4)</td></tr>
+            </tbody>
+          </table>
+          <p class="study-note">LSTM and GRU values come from Table 1 of the paper. Mamba values come from the appendix to my Interspeech talk. Depths are selected by accuracy alone.</p>
+        </details>
+        <details>
+          <summary>Compare embedded inference time and model size</summary>
+          <table>
+            <caption>Selected configurations · STM32F746G-DISCO at 216 MHz · Paper, Table 1</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Params</th><th scope="col">Frame accuracy</th><th scope="col">Latency</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Base LSTM</th><td>98,440</td><td>31.51%</td><td>2.92 ms</td></tr>
+              <tr><th scope="row">Large LSTM</th><td>221,640</td><td>32.92%</td><td>6.90 ms</td></tr>
+              <tr class="highlight"><th scope="row">LSTM + 4-layer Conv1D-F</th><td>98,596</td><td>36.85%</td><td>3.58 ms</td></tr>
+              <tr><th scope="row">LSTM + 2-layer Conv2D</th><td>98,468</td><td>35.94%</td><td>3.85 ms</td></tr>
+              <tr><th scope="row">LSTM + 8-layer Conv2D</th><td>98,540</td><td>36.89%</td><td>14.72 ms</td></tr>
+              <tr><th scope="row">Base GRU</th><td>69,304</td><td>31.51%</td><td>2.18 ms</td></tr>
+              <tr><th scope="row">Large GRU</th><td>168,240</td><td>34.34%</td><td>4.83 ms</td></tr>
+              <tr class="highlight"><th scope="row">GRU + 2-layer Conv1D-F</th><td>69,448</td><td>36.98%</td><td>2.45 ms</td></tr>
+              <tr><th scope="row">GRU + 2-layer Conv2D</th><td>69,332</td><td>37.61%</td><td>3.09 ms</td></tr>
+              <tr><th scope="row">GRU + 8-layer Conv2D</th><td>69,404</td><td>38.94%</td><td>13.55 ms</td></tr>
+            </tbody>
+          </table>
+          <p class="study-note">Highlighted rows show the most accurate frequency-only front-end for each recurrent model. Latency estimates cover one inference on the proxy board.</p>
+        </details>
+        <p class="ci-outlook"><strong>Next step.</strong> Test a two- to four-layer 1D front-end on implant hardware and measure end-to-end latency through electrical stimulation.</p>
+      </section>
+    </article>
+    <a class="next-project" href="p300.html"><span class="eyebrow">Next study</span>P300 BCI Benchmark →</a>
+  </main>
+  <dialog aria-label="Research figures">
+    <div class="viewer-tools">
+      <button type="button" id="prev" aria-label="Previous figure">←</button>
+      <button type="button" id="next" aria-label="Next figure">→</button>
+      <button type="button" id="close" aria-label="Close" autofocus>×</button>
+    </div>
+    <div class="diagram-scroll"><img alt=""></div>
+    <p aria-live="polite"></p>
+  </dialog>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f37656113d0749aca6d07c6a3b089089"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

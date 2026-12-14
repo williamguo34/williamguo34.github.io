@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>P300 Brain–Computer Interface Benchmark | Yuchu Guo</title>
+  <meta name="description" content="How well can a P300 classifier detect target flashes for a new user? I studied how well EEG classifiers transfer between users and how much they improve with personal calibration data.">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/figures.js" defer></script>
+  <link rel="stylesheet" href="../css/p300.css">
+  <script src="../js/p300.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Yuchu Guo</a>
+      <a class="detail-back" href="../index.html#research">← Research</a>
+    </div>
+  </header>
+  <main class="shell project-detail study p300">
+    <article>
+      <header class="detail-intro">
+        <p class="eyebrow">NeurIPS 2026 · BrainBodyFM Workshop · Spotlight</p>
+        <h1>P300 Brain–Computer Interface Benchmark</h1>
+        <p class="study-authors">Boyla O. Mainsah, Riyadh Alghamdi, Xinlin J. Chen, <strong>Yuchu Guo</strong>, Arnav Gupta, Chance Fleeting, Thomas Balmat, Eric Jiayuan Qi, William Y. Luqiu, Wei Wu, Eric W. Sellers, and Leslie M. Collins</p>
+        <p class="ci-summary">I led the P300 evaluation for bigP3BCI. I built a pipeline to compare six classifiers, tested how they adapt to new users, and measured how much inference time each model needed.</p>
+        <p class="links"><a href="https://openreview.net/pdf?id=k1A8bYIqR2" target="_blank" rel="noopener">Workshop paper</a><span class="study-note">bigP3BCI v1.0.0</span></p>
+      </header>
+      <section class="ci-highlight" aria-label="Key findings">
+        <h2>Larger models did not consistently outperform lightweight classifiers.</h2>
+        <dl>
+          <div><dt>Model families</dt><dd>6</dd></div>
+          <div><dt>EEGNet parameters</dt><dd>1,490</dd></div>
+          <div><dt>Fine-tuned EEGNet AUC</dt><dd>0.7990</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <div class="ci-pair">
+          <figure>
+            <div class="speller">
+              <div class="matrix" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890</div>
+              <div class="readout">
+                <span>Target <b>P</b></span>
+                <span id="step">Row 3</span>
+                <span>Score <b id="score">–</b></span>
+                <span>Decoded <b id="decoded">–</b></span>
+                <button type="button" id="play" hidden>Play</button>
+              </div>
+            </div>
+            <figcaption><strong>P300 speller.</strong> Focus on P. In this slowed simulation, each flash gets a score. The letter with the highest combined row and column score wins.</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog"><img src="../assets/images/research/p300-eeg.webp" alt="EEG at Cz for target and non-target stimuli, followed by correct and incorrect feedback." loading="lazy"></button>
+            <figcaption><strong>Recorded EEG at Cz.</strong> The average below each heatmap shows a clearer response to target flashes (left) than to non-target flashes (right). The voltage scales differ.</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>Speller pipeline and experimental setup</summary>
+          <p>Our bigP3BCI dataset includes 327 participants, 47 with amyotrophic lateral sclerosis (ALS). I compared stepwise linear discriminant analysis (SWLDA), EEGNet, EEGConformer, EEGVec, EEGVec-CE and ST-EEGFormer on data from Study F (ALS) and Study O (non-ALS).</p>
+          <p>Each classification used 800 ms of EEG after a flash from eight electrodes (Fz, Cz, P3, Pz, P4, PO7, PO8 and Oz). ROC AUC measures how well a model distinguishes target from non-target flashes. Spelling accuracy measures the final character choice.</p>
+          <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog"><img src="../assets/images/research/p300-bci-flowchart.webp" alt="P300 stimulus selection, classification, score update, stopping rule and optional error detection." loading="lazy"></button>
+            <figcaption>Figure D.2 · The speller updates character scores until a threshold or time limit is reached.</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section id="results">
+        <h2>Results</h2>
+        <fieldset class="ci-results">
+          <legend>Choose an experiment</legend>
+          <input type="radio" name="experiment" id="adapt" checked><label for="adapt">Personalization</label>
+          <input type="radio" name="experiment" id="cost"><label for="cost">Efficiency</label>
+          <input type="radio" name="experiment" id="transfer"><label for="transfer">Generalization</label>
+          <div class="ci-result adapt">
+            <div>
+              <h3>How much should we retrain?</h3>
+              <p>Fine-tuning the full network improved average AUC over the generic model for all four classifiers. Updating only the classification head helped two.</p>
+              <p>Training a separate model for each user worked best for EEGVec (0.9385). Its encoder alone, EEGVec-CE, did best with full fine-tuning (0.8353).</p>
+            </div>
+            <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog"><img src="../assets/images/research/p300-adaptation.svg" alt="Four training strategies for each model. Exact AUC values are in the table below." loading="lazy"></button>
+            <figcaption>Table E.1 · Mean P300 classification AUC across four training strategies.</figcaption>
+          </figure>
+          </div>
+          <div class="ci-result cost">
+            <div>
+              <h3>Does model size predict performance?</h3>
+              <p>After user fine-tuning, EEGNet averaged 0.7990 AUC with 1,490 parameters. ST-EEGFormer averaged 0.7963 with over 25 million.</p>
+              <p>On a Xeon Gold 6252 CPU, ST-EEGFormer took 45–50 ms per prediction. The other neural models took 0.1–5 ms and SWLDA took under 0.01 ms (Figure 4).</p>
+            </div>
+            <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog"><img src="../assets/images/research/p300-size.svg" alt="EEGVec-CE had the highest mean AUC after full fine-tuning. EEGNet and ST-EEGFormer had similar AUC despite their difference in size." loading="lazy"></button>
+            <figcaption>Table E.1 · Each point represents one fully fine-tuned model.</figcaption>
+          </figure>
+          </div>
+          <div class="ci-result transfer">
+            <div>
+              <h3>Do models transfer across groups?</h3>
+              <p>EEGNet lost more performance when trained on people without ALS and tested on people with ALS than in the reverse direction.</p>
+              <p>Training on both groups helped EEGNet and SWLDA generalize. This experiment tested Studies F and L (ALS) and O (non-ALS).</p>
+            </div>
+            <figure>
+            <button type="button" class="figure-art" aria-haspopup="dialog"><img src="../assets/images/research/p300-populations.png" alt="Published comparison of SWLDA and EEGNet by training population, tested separately on people with and without ALS." loading="lazy"></button>
+            <figcaption>Figure 5 · Mean AUC with 95% confidence intervals. US denotes user-specific training and G denotes generic training.</figcaption>
+          </figure>
+          </div>
+        </fieldset>
+        <details>
+          <summary>Model sizes and AUC by training strategy</summary>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Model comparison">
+            <table>
+              <caption>Table E.1 · Mean P300 classification AUC</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Generic</th><th scope="col">Head only</th><th scope="col">Full tuning</th><th scope="col">User-specific</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">EEGNet</th><td>1,490</td><td>0.752383</td><td>0.751233</td><td>0.798992</td><td>0.8309</td></tr>
+              <tr><th scope="row">EEGConformer</th><td>115,546</td><td>0.719877</td><td>0.749496</td><td>0.787412</td><td>0.778683</td></tr>
+              <tr><th scope="row">EEGVec</th><td>290,929</td><td>0.726126</td><td>0.718042</td><td>0.812559</td><td>0.938545</td></tr>
+              <tr><th scope="row">EEGVec-CE</th><td>51,604</td><td>0.745029</td><td>0.761253</td><td>0.835323</td><td>0.781525</td></tr>
+              <tr><th scope="row">ST-EEGFormer</th><td>25,405,442</td><td>0.714333</td><td>—</td><td>0.796258</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="study-note">Parameter counts refer to full fine-tuning. User-specific EEGVec-CE used 52,006 parameters. ST-EEGFormer’s generic baseline used head-only training. Dashes mark conditions omitted from Table E.1.</p>
+        </details>
+      </section>
+    </article>
+    <a class="next-project" href="cochlear-implants.html"><span class="eyebrow">Next study</span>Cochlear Implants →</a>
+  </main>
+  <dialog aria-label="Research figures">
+    <div class="viewer-tools">
+      <button type="button" id="prev" aria-label="Previous figure">←</button>
+      <button type="button" id="next" aria-label="Next figure">→</button>
+      <button type="button" id="close" aria-label="Close" autofocus>×</button>
+    </div>
+    <img alt="">
+    <p aria-live="polite"></p>
+  </dialog>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f37656113d0749aca6d07c6a3b089089"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

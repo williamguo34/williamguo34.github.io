@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 314" font-family="system-ui,sans-serif" font-size="15" fill="#374254">
+<text x="8" y="20" text-anchor="start">AUC</text>
+<path d="M56 244H578" stroke="#d6dce5"/>
+<text x="46" y="249" text-anchor="end">0.77</text>
+<path d="M56 193H578" stroke="#d6dce5"/>
+<text x="46" y="198" text-anchor="end">0.79</text>
+<path d="M56 142H578" stroke="#d6dce5"/>
+<text x="46" y="147" text-anchor="end">0.81</text>
+<path d="M56 91H578" stroke="#d6dce5"/>
+<text x="46" y="96" text-anchor="end">0.83</text>
+<path d="M56 40H578" stroke="#d6dce5"/>
+<text x="46" y="45" text-anchor="end">0.85</text>
+<text x="56" y="267" text-anchor="middle">1k</text>
+<text x="168" y="267" text-anchor="middle">10k</text>
+<text x="280" y="267" text-anchor="middle">100k</text>
+<text x="392" y="267" text-anchor="middle">1M</text>
+<text x="504" y="267" text-anchor="middle">10M</text>
+<text x="315" y="300" text-anchor="middle">Total parameters (log scale)</text>
+<circle cx="75.4" cy="170.07" r="7" fill="#003087"><title>1,490 parameters, AUC 0.798992</title></circle>
+<text x="90" y="176" text-anchor="start">EEGNet</text>
+<circle cx="287.03" cy="199.6" r="7" fill="#003087"><title>115,546 parameters, AUC 0.787412</title></circle>
+<text x="277.03" y="223.6" text-anchor="end">EEGConformer</text>
+<circle cx="331.94" cy="135.47" r="7" fill="#003087"><title>290,929 parameters, AUC 0.812559</title></circle>
+<text x="344.94" y="130.47" text-anchor="start">EEGVec</text>
+<circle cx="247.82" cy="77.43" r="7" fill="#003087"><title>51,604 parameters, AUC 0.835323</title></circle>
+<text x="247.82" y="61.43000000000001" text-anchor="middle">EEGVec-CE</text>
+<circle cx="549.35" cy="177.04" r="7" fill="#003087"><title>25,405,442 parameters, AUC 0.796258</title></circle>
+<text x="541.35" y="162.04" text-anchor="end">ST-EEGFormer</text>
+</svg>
